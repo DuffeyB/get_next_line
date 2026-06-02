@@ -107,9 +107,9 @@ Or default build:
 make
 
 ---
-```
-## 🧪 Instructions / Example Usage
 
+## 🧪 Instructions / Example Usage
+```
 #include "get_next_line.h"
 #include <fcntl.h>
 #include <stdio.h>
