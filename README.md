@@ -13,7 +13,7 @@ _This project has been created as part of the 42 curriculum by bduffey._
 
 ---
 
-## 📚 Overview
+## 📚 Overview / Description
 
 `get_next_line` is a function that reads a file descriptor **line by line**, returning one line per call until the end of the file is reached.
 
@@ -38,7 +38,7 @@ int get_next_line(int fd, char **line);
 
 ---
 
-## 🧠 How It Works
+## 🧠 How It Works / Usage Instructions
 
 The function reads from a file descriptor using a buffer of size `BUFFER_SIZE`.
 
@@ -93,7 +93,7 @@ Only these external functions are used:
 
 ---
 
-## 🚀 Compilation
+## 🚀 Compilation Instructions
 
 git clone https://github.com/bduffey/get_next_line.git
 cd get_next_line
