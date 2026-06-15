@@ -33,7 +33,7 @@ Unlike standard library functions, this implementation builds line-based reading
 ## ⚡ Function Prototype
 
 ```c
-int get_next_line(int fd, char **line);
+int get_next_line(int fd);
 ```
 
 ---
@@ -77,8 +77,6 @@ BUFFER_SIZE = N
 ├── src/
 │   ├── get_next_line.c
 │   ├── get_next_line_utils.c
-│   ├── ...
-├── Makefile
 └── README.md
 ```
 ---
