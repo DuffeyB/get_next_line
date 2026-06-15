@@ -38,7 +38,7 @@ int get_next_line(int fd);
 
 ---
 
-## 🧠 How It Works / Usage Instructions
+## 🧠 How It Works 
 
 The function reads from a file descriptor using a buffer of size `BUFFER_SIZE`.
 
@@ -106,8 +106,8 @@ make
 
 ---
 
-## 🧪 Example Usage
-
+## 🧪 Instructions / Example Usage
+```
 #include "get_next_line.h"
 #include <fcntl.h>
 #include <stdio.h>
@@ -130,7 +130,7 @@ int main(void)
     close(fd);
     return (0);
 }
-
+```
 ---
 
 ## 📌 Key Concepts Learned
