@@ -5,104 +5,82 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: bduffey <bduffey@student.42lisboa.com>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/06/14 14:01:43 by bduffey           #+#    #+#             */
-/*   Updated: 2026/06/16 14:18:33 by bduffey          ###   ########.fr       */
+/*   Created: 2026/06/22 15:52:55 by bduffey           #+#    #+#             */
+/*   Updated: 2026/06/24 14:35:24 by bduffey          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
 
-size_t	ft_strlen(char *str)
-{
-	size_t	i;
-
-	if (!str)
-		return (0);
-	i = 0;
-	while (str[i])
-		i++;
-	return (i);
-}
-
-char	*find_newline(char *stash)
-{
-	if (!stash)
-		return (NULL);
-	while (*stash)
-	{
-		if (*stash == '\n')
-			return (stash);
-		stash++;
-	}
-	return (NULL);
-}
-
-char	*append_stash(char *stash, char *buffer, ssize_t len)
+size_t	safelen(char *string)
 {
 	size_t	size;
-	size_t	i;
-	char	*new_stash;
 
-	size = ft_strlen(stash) + len;
-	new_stash = malloc(size + 1);
-	if (!new_stash)
-		return (free(stash), NULL);
-	i = 0;
-	while (stash && stash[i])
+	size = 0;
+	while (string && string[size])
+		size++;
+	return (size);
+}
+
+size_t	has_newline(char *buffer)
+{
+	size_t	location;
+
+	location = 0;
+	while (buffer[location])
 	{
-		new_stash[i] = stash[i];
-		i++;
+		if (buffer[location++] == '\n')
+			return (location);
 	}
-	free(stash);
-	while (len-- > 0)
-		new_stash[i++] = *buffer++;
-	new_stash[i] = '\0';
-	return (new_stash);
+	return (0);
 }
 
-char	*extract_line(char *stash)
+char	*line_join(char *line, char *buffer)
 {
-	char	*start;
-	char	*end;
-	char	*line;
-	char	*temp;
-	int		length;
+	char	*join;
+	size_t	size;
+	size_t	current;
+	size_t	position;
 
-	if (!stash || !*stash)
-		return (NULL);
-	end = find_newline(stash);
-	start = stash;
-	if (!end)
-		length = ft_strlen(stash);
+	size = has_newline(buffer);
+	if (has_newline(buffer))
+		join = malloc(sizeof(*join) * (safelen(line) + size + 1));
 	else
-		length = end - start + 1;
-	line = malloc(sizeof(*line) * (length + 1));
-	if (!line)
+		join = malloc(sizeof(*join) * (safelen(line) + safelen(buffer) + 1));
+	if (!join)
 		return (NULL);
-	temp = line;
-	while (length--)
-		*temp++ = *start++;
-	*temp = '\0';
-	return (line);
+	current = 0;
+	position = 0;
+	while (line && line[current])
+		join[position++] = line[current++];
+	current = 0;
+	while (buffer[current] && buffer[current] != '\n')
+		join[position++] = buffer[current++];
+	if (buffer[current++] == '\n')
+		join[position++] = '\n';
+	join[position] = '\0';
+	free(line);
+	update_line((char *)buffer);
+	return (join);
 }
 
-char	*update_stash(char *stash, char *end)
+void	update_line(char *buffer)
 {
-	char	*temp;
-	char	*up_stash;
-	size_t	length;
+	size_t	position;
+	size_t	current;
+	size_t	newline;
 
-	if (!end || !end[1])
-		return (free(stash), NULL);
-	end += 1;
-	length = ft_strlen(end);
-	up_stash = malloc(sizeof(*up_stash) * (length + 1));
-	if (!up_stash)
-		return (free(stash), NULL);
-	temp = up_stash;
-	while (*end)
-		*temp++ = *end++;
-	*temp = '\0';
-	free(stash);
-	return (up_stash);
+	newline = has_newline(buffer);
+	position = 0;
+	current = newline;
+	while (current < BUFFER_SIZE && newline != 0)
+		buffer[position++] = buffer[current++];
+	while (buffer[position])
+		buffer[position++] = 0;
+}
+
+char	*handle_read_error(char *line)
+{
+	free(line);
+	return (NULL);
 }

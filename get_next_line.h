@@ -6,7 +6,7 @@
 /*   By: bduffey <bduffey@student.42lisboa.com>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/14 14:02:28 by bduffey           #+#    #+#             */
-/*   Updated: 2026/06/16 14:18:46 by bduffey          ###   ########.fr       */
+/*   Updated: 2026/06/24 14:35:38 by bduffey          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,10 +19,10 @@
 # include <stdlib.h>
 
 char	*get_next_line(int fd);
-size_t	ft_strlen(char	*str);
-char	*find_newline(char *stash);
-char	*update_stash(char *stash, char *end);
-char	*append_stash(char *stash, char *buffer, ssize_t len);
-char	*extract_line(char	*stash);
+size_t	safelen(char *string);
+size_t	has_newline(char *line);
+char	*line_join(char *line, char *buffer);
+void	update_line(char *buffer);
+char	*handle_read_error(char *line);
 
 #endif

@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: bduffey <bduffey@student.42lisboa.com>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/06/14 14:00:59 by bduffey           #+#    #+#             */
-/*   Updated: 2026/06/22 15:50:11 by bduffey          ###   ########.fr       */
+/*   Created: 2026/06/22 15:51:56 by bduffey           #+#    #+#             */
+/*   Updated: 2026/06/24 13:53:58 by bduffey          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,43 +14,25 @@
 
 char	*get_next_line(int fd)
 {
-	static char	*stash;
+	static char	buffer[BUFFER_SIZE + 1];
 	char		*line;
-	char		*buffer;
-	ssize_t		bytes;
+	ssize_t		bytes_read;
 
-	bytes = 1;
-	if (fd < 0 || BUFFER_SIZE <= 0)
-		return (NULL);
-	buffer = malloc(BUFFER_SIZE + 1);
-	if (!buffer)
-		return (NULL);
-	while (!find_newline(stash) && bytes > 0)
+	buffer[BUFFER_SIZE] = 0;
+	bytes_read = 1;
+	line = NULL;
+	if (!buffer[0])
+		bytes_read = read(fd, buffer, BUFFER_SIZE);
+	while (bytes_read > 0)
 	{
-		bytes = read(fd, buffer, BUFFER_SIZE);
-		if (bytes < 0)
-			return (free(buffer), free(stash), stash = NULL);
-		stash = append_stash(stash, buffer, bytes);
+		if (has_newline(buffer))
+			return (line_join(line, buffer));
+		line = line_join(line, buffer);
+		bytes_read = read(fd, buffer, BUFFER_SIZE);
+		if (bytes_read == 0)
+			return (line);
+		else if (bytes_read < 0)
+			return (line = handle_read_error(line));
 	}
-	free(buffer);
-	if (!stash || !*stash)
-		return (free(stash), stash = NULL);
-	line = extract_line(stash);
-	stash = update_stash(stash, find_newline(stash));
-	return (line);
-}
-
-#include <stdio.h>
-#include <fcntl.h>
-
-int main(void)
-{
-	int fd;
-	char *str;
-
-	fd = open("text.txt", O_RDONLY);
-	str = get_next_line(fd);
-	printf("line: %s", str);
-	free(str);
-	return (0);
+	return (NULL);
 }
