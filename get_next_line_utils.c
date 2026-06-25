@@ -6,7 +6,7 @@
 /*   By: bduffey <bduffey@student.42lisboa.com>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/22 15:52:55 by bduffey           #+#    #+#             */
-/*   Updated: 2026/06/24 14:35:24 by bduffey          ###   ########.fr       */
+/*   Updated: 2026/06/25 14:25:45 by bduffey          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,11 +56,11 @@ char	*line_join(char *line, char *buffer)
 	current = 0;
 	while (buffer[current] && buffer[current] != '\n')
 		join[position++] = buffer[current++];
-	if (buffer[current++] == '\n')
+	if (buffer[current] == '\n')
 		join[position++] = '\n';
 	join[position] = '\0';
 	free(line);
-	update_line((char *)buffer);
+	update_line(buffer);
 	return (join);
 }
 
@@ -75,8 +75,7 @@ void	update_line(char *buffer)
 	current = newline;
 	while (current < BUFFER_SIZE && newline != 0)
 		buffer[position++] = buffer[current++];
-	while (buffer[position])
-		buffer[position++] = 0;
+	buffer[position++] = 0;
 }
 
 char	*handle_read_error(char *line)

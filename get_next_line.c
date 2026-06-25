@@ -6,7 +6,7 @@
 /*   By: bduffey <bduffey@student.42lisboa.com>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/22 15:51:56 by bduffey           #+#    #+#             */
-/*   Updated: 2026/06/24 13:53:58 by bduffey          ###   ########.fr       */
+/*   Updated: 2026/06/25 14:26:17 by bduffey          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,17 +18,20 @@ char	*get_next_line(int fd)
 	char		*line;
 	ssize_t		bytes_read;
 
-	buffer[BUFFER_SIZE] = 0;
 	bytes_read = 1;
 	line = NULL;
 	if (!buffer[0])
+	{
 		bytes_read = read(fd, buffer, BUFFER_SIZE);
+		buffer[bytes_read] = 0;
+	}
 	while (bytes_read > 0)
 	{
 		if (has_newline(buffer))
 			return (line_join(line, buffer));
 		line = line_join(line, buffer);
 		bytes_read = read(fd, buffer, BUFFER_SIZE);
+		buffer[bytes_read] = 0;
 		if (bytes_read == 0)
 			return (line);
 		else if (bytes_read < 0)
